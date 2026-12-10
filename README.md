@@ -123,4 +123,8 @@ Vite reads `VITE_API_URL` at build time, so redeploy the client after changing i
 
 ## Demo Data
 
-The seed dataset contains 22 tracks designed to exercise every feature: a spread of energy scores for the Energy Arc, tracks with low play counts and old dates for Rediscover Gems, five stale tracks, and two intentional duplicate pairs for the Library Auditor.
+The seed combines two sources:
+- **22 hand-curated tracks** (`seedTracks.ts`) designed to exercise every feature: a spread of energy scores for the Energy Arc, five stale tracks, and two intentional duplicate pairs for the Library Auditor.
+- **~40 real tracks with album artwork** (`extraTracks.ts`), generated from the iTunes Search API by `server/scripts/fetchTracks.mjs`. Plays and last-played dates are randomised so roughly 30% of them show up as stale.
+
+To regenerate the extra tracks, run `node scripts/fetchTracks.mjs` from `server/`. The data is committed, so the app never depends on iTunes being available at reset time.

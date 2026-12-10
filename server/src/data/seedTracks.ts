@@ -1,3 +1,5 @@
+import { EXTRA_TRACKS } from './extraTracks';
+
 export const SEED_TRACKS = [
   // High Energy (80 - 96)
   { title: 'Blinding Lights', artist: 'The Weeknd', album: 'After Hours', durationSec: 200, energy: 92, playCount: 48, lastPlayedAt: new Date('2026-12-08') },
@@ -30,4 +32,5 @@ export const SEED_TRACKS = [
   // Intentional Duplicates (for Library Auditor)
   { title: 'Blinding Lights', artist: 'The Weeknd', album: 'After Hours (Deluxe)', durationSec: 200, energy: 92, playCount: 3, lastPlayedAt: new Date('2026-05-12') },
   { title: 'The Less I Know The Better', artist: 'Tame Impala', album: 'Currents', durationSec: 216, energy: 72, playCount: 1, lastPlayedAt: new Date('2026-03-21') },
+  ...EXTRA_TRACKS
 ];
